@@ -989,6 +989,35 @@ html,body,#stage,#bg{background-color:#212121}
 #botbar{background:#212121!important;border-top:4px solid var(--ink)!important}
 #stage{overflow:clip}
 @keyframes flash3{0%{background:#E0E7E9}100%{background:#651FFF}}
+/* title legend */
+.legend{position:absolute;left:0;right:0;bottom:-10px;display:flex;justify-content:center;gap:56px}
+.legend > div{display:flex;align-items:center;gap:16px}
+.legend i{width:34px;height:46px;border-radius:7px;border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);flex:none}
+.legend .lg-foe{background:#651FFF}.legend .lg-move{background:#00E5FF}
+.legend span{font-family:var(--f-body);font-size:22px;color:#B9C2C5;line-height:1.25}
+.legend b{display:block;font-family:var(--f-display);font-weight:700;font-size:26px;color:#E0E7E9;letter-spacing:.02em;text-transform:uppercase}
+/* weakness: tap to reveal */
+.weak-btn{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:12px;border:4px solid var(--ink);background:#651FFF;color:#E0E7E9;
+  font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .14s var(--ease),box-shadow .14s var(--ease)}
+.weak-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.weak-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.weak-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.inc-weak.open .weak-btn svg{transform:rotate(180deg)}
+.weak-txt{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;font-size:26px;line-height:1.35;font-weight:600;color:#212121;
+  border-left:6px solid #651FFF;padding-left:18px;transition:grid-template-rows .35s var(--ease),opacity .3s,margin-top .35s var(--ease);overflow:hidden}
+.weak-txt{max-height:0}
+.inc-weak.open .weak-txt{max-height:200px;opacity:1;margin-top:16px}
+.weak-txt{transition:max-height .4s var(--ease),opacity .3s,margin-top .35s var(--ease)}
+.rm .weak-txt,.rm .weak-btn svg{transition:none}
+/* fit fixes */
+.rules{height:700px}
+.rules-note{position:relative;z-index:2;margin-top:28px;font-family:var(--f-body);font-size:26px;color:#B9C2C5}
+.ex-right li{font-size:25px;line-height:1.32;padding:7px 0 7px 34px}
+.ex-right li::before{top:22px}
+.ex-right .panel{padding-bottom:18px}
+.trap{font-size:24px;line-height:1.32}
+.rules-tip{margin-top:34px;padding:18px 22px;border:4px solid var(--ink);border-radius:14px;background:#651FFF;color:#E0E7E9;font-size:25px;line-height:1.35;box-shadow:4px 4px 0 var(--ink)}
+.rules-tip b{display:block;font-family:var(--f-display);font-size:20px;letter-spacing:.08em;color:#00E5FF;margin-bottom:4px}
 
 </style>
 </head>
@@ -1071,138 +1100,138 @@ const GAME_DATA = {
   ],
   threatNames: ['', 'LOW', 'GUARDED', 'ELEVATED', 'HIGH', 'CRITICAL'],
   alertLines: [
-    'A major organization has suffered several network security incidents. Its computer networks are vulnerable, and the attackers are becoming more sophisticated.',
+    'A big organization has been hit by several network attacks. Its networks have weak spots, and the attackers are getting smarter.',
     'Five cybersecurity teams have been called in.',
-    'Your mission is to identify network weaknesses, choose the correct security measures, and prevent the network from being compromised.'
+    'Your job: find the weak spots, pick the right fix, and keep the network safe.'
   ],
   glossary: [
-    ['Node', 'Any device connected to the network.'],
-    ['Topology', 'The layout of how nodes are connected.'],
-    ['Vulnerability', 'A weakness an attacker or fault can exploit.'],
-    ['Single Point of Failure', 'One part that takes everything down if it fails.'],
-    ['Redundancy', 'A backup path or device that takes over.'],
-    ['Segmentation', 'Splitting a network into separate, controlled zones.']
+    ['Node', 'Any device on the network, like a computer or printer.'],
+    ['Topology', 'The shape of the network: how devices are connected.'],
+    ['Vulnerability', 'A weak spot an attacker or a fault can use.'],
+    ['Single Point of Failure', 'One part that brings everything down if it breaks.'],
+    ['Redundancy', 'A backup path or device that takes over when one fails.'],
+    ['Segmentation', 'Splitting a network into separate areas with walls between them.']
   ],
   /* Extra rounds 6–10, used only when the host picks a 10-round game. */
   extraRounds: [
     /* ---------------- ROUND 6 — STAR (ROGUE DEVICE) ---------------- */
     {
       id: 'r6', kind: 'round', num: 6, topo: 'STAR', topology: 'Star Topology', code: 'INC-2046', severity: 'HIGH', threat: 4,
-      weakness: 'KNOWN WEAKNESS: ANY DEVICE PLUGGED INTO THE SWITCH JOINS THE NETWORK',
+      weakness: 'Any device plugged into the switch can join the network.',
       scenario: ['A library network uses a star topology.', 'Someone has plugged an unknown wireless access point into a spare switch port behind a bookshelf.', 'Strangers outside the building are now connecting to it.'],
       question: 'What is the BEST response?',
       correct: 'D', correctStamp: 'ROGUE DEVICE REMOVED', trap: 'A', concept: 'NETWORK ACCESS CONTROL',
       options: {
-        A: { text: 'Change the Wi‑Fi password on the library’s official access point.', short: 'Change the official Wi‑Fi password', stamp: 'NETWORK COMPROMISED', good: true,
+        A: { text: 'Change the Wi‑Fi password on the library’s official access point.', short: 'Change the official Wi‑Fi password', stamp: 'NETWORK HACKED', good: true,
              reason: 'Good habit, but the strangers are using the rogue access point, which has its own settings. The official password doesn’t touch it.' },
-        B: { text: 'Power off the central switch until the culprit is found.', short: 'Power off the central switch', stamp: 'CONNECTIVITY LOST',
+        B: { text: 'Power off the central switch until the culprit is found.', short: 'Power off the central switch', stamp: 'NETWORK DOWN',
              reason: 'The switch is the centre of the star. Turning it off takes the whole library offline.' },
-        C: { text: 'Leave it running and watch what the strangers do.', short: 'Leave it running and watch', stamp: 'NETWORK COMPROMISED',
+        C: { text: 'Leave it running and watch what the strangers do.', short: 'Leave it running and watch', stamp: 'NETWORK HACKED',
              reason: 'Every minute it stays plugged in, outsiders have a path into the internal network.' },
         D: { text: 'Unplug the rogue access point, then turn on port security so only approved devices can use switch ports.', short: 'Unplug it, turn on port security' },
-        E: { text: 'Install antivirus on every library computer.', short: 'Antivirus on every computer', stamp: 'NETWORK COMPROMISED',
+        E: { text: 'Install antivirus on every library computer.', short: 'Antivirus on every computer', stamp: 'NETWORK HACKED',
              reason: 'Antivirus runs on computers. It can’t see or stop an access point sitting on the network.' }
       },
       bullets: [
-        'In a star, every port on the central switch is a doorway into the network, so unused ports are a risk.',
-        'Port security and network access control (such as 802.1X) let only approved devices connect.',
-        'Remove the rogue device first, then close the doorway so it can’t happen again.'
+        'In a star, every open port on the switch is a way into the network, so spare ports are a risk.',
+        'Port security only lets approved devices connect to the switch.',
+        'Unplug the strange device first, then lock the ports so it can’t happen again.'
       ]
     },
     /* ---------------- ROUND 7 — TREE (ROOT FAILURE) ---------------- */
     {
       id: 'r7', kind: 'round', num: 7, topo: 'TREE', topology: 'Tree Topology', code: 'INC-2047', severity: 'CRITICAL', threat: 5,
-      weakness: 'KNOWN WEAKNESS: EVERY BRANCH HANGS OFF ONE ROOT SWITCH',
+      weakness: 'Every branch hangs off one main switch.',
       scenario: ['A hospital uses a tree topology.', 'Its root (core) switch has failed.', 'Every floor’s branch is cut off from the servers, even though the floor switches still work.'],
       question: 'What design change stops this from happening again?',
       correct: 'A', correctStamp: 'NETWORK RESILIENT', trap: 'C', concept: 'REDUNDANT CORE',
       options: {
         A: { text: 'Add a second core switch and connect every branch to both, so one can take over if the other fails.', short: 'Second core switch, links to both' },
-        B: { text: 'Add more floor switches under each branch.', short: 'Add more floor switches', stamp: 'CONNECTIVITY LOST',
+        B: { text: 'Add more floor switches under each branch.', short: 'Add more floor switches', stamp: 'NETWORK DOWN',
              reason: 'More leaves on the tree still depend on the same single root.' },
-        C: { text: 'Set up alerts so IT knows the moment the core switch fails.', short: 'Alerts when the core fails', stamp: 'CONNECTIVITY LOST', good: true,
+        C: { text: 'Set up alerts so IT knows the moment the core switch fails.', short: 'Alerts when the core fails', stamp: 'NETWORK DOWN', good: true,
              reason: 'Alerts tell you faster, but the hospital is still offline until someone replaces the switch.' },
-        D: { text: 'Connect the floor switches in one long chain instead.', short: 'Chain the floor switches together', stamp: 'CONNECTIVITY LOST',
+        D: { text: 'Connect the floor switches in one long chain instead.', short: 'Chain the floor switches together', stamp: 'NETWORK DOWN',
              reason: 'A chain turns into a bus-like line where one break cuts off everything after it.' },
-        E: { text: 'Restart the floor switches.', short: 'Restart the floor switches', stamp: 'CONNECTIVITY LOST',
+        E: { text: 'Restart the floor switches.', short: 'Restart the floor switches', stamp: 'NETWORK DOWN',
              reason: 'The floor switches are fine. The failure is at the root.' }
       },
       bullets: [
-        'A tree is a hierarchy: if the root fails, every branch below it loses contact with the rest.',
-        'A redundant core with links from each branch removes that single point of failure.',
-        'Monitoring is still useful, but it reports problems; redundancy keeps the network running.'
+        'A tree has one main switch at the top. If it fails, every branch under it is cut off.',
+        'A second main switch, with every branch connected to both, means one can take over.',
+        'Alerts are still useful, but they only report the problem. A backup keeps the network running.'
       ]
     },
     /* ---------------- ROUND 8 — POINT-TO-POINT (INTERCEPTION) ---------------- */
     {
       id: 'r8', kind: 'round', num: 8, topo: 'POINT-TO-POINT', topology: 'Point-to-Point Link', code: 'INC-2048', severity: 'HIGH', threat: 4,
-      weakness: 'KNOWN WEAKNESS: ALL TRAFFIC BETWEEN SITES CROSSES ONE OUTSIDE LINK',
+      weakness: 'All data between the two sites goes through one outside link.',
       scenario: ['A company connects its head office to a branch with a single point-to-point link.', 'The link runs through a provider’s equipment.', 'Payroll files sent over it have been copied by someone along the way.'],
       question: 'How should the company protect data on this link?',
       correct: 'E', correctStamp: 'DATA PROTECTED', trap: 'B', concept: 'ENCRYPTION IN TRANSIT',
       options: {
-        A: { text: 'Stop sending files between the sites.', short: 'Stop sending files', stamp: 'CONNECTIVITY LOST',
-             reason: 'That stops the business working. The link is needed; it just has to be protected.' },
-        B: { text: 'Add a second point-to-point link as a backup.', short: 'Add a backup link', stamp: 'NETWORK COMPROMISED', good: true,
+        A: { text: 'Stop sending files between the sites.', short: 'Stop sending files', stamp: 'NETWORK DOWN',
+             reason: 'Then the business can’t work. The link is needed, it just has to be protected.' },
+        B: { text: 'Add a second point-to-point link as a backup.', short: 'Add a backup link', stamp: 'NETWORK HACKED', good: true,
              reason: 'A backup link helps if the first one fails, but data on either link can still be read.' },
-        C: { text: 'Rename the payroll files so they look unimportant.', short: 'Rename the payroll files', stamp: 'NETWORK COMPROMISED',
+        C: { text: 'Rename the payroll files so they look unimportant.', short: 'Rename the payroll files', stamp: 'NETWORK HACKED',
              reason: 'Hiding a name isn’t protection. Anyone copying the traffic can still open the file.' },
-        D: { text: 'Make the files smaller so they send faster.', short: 'Make the files smaller', stamp: 'NETWORK COMPROMISED',
+        D: { text: 'Make the files smaller so they send faster.', short: 'Make the files smaller', stamp: 'NETWORK HACKED',
              reason: 'Faster isn’t safer. The data is still readable.' },
         E: { text: 'Send everything through an encrypted VPN tunnel between the two sites.', short: 'Encrypt with a VPN tunnel' }
       },
       bullets: [
-        'A point-to-point link joins exactly two sites, so everything between them travels one path.',
-        'When that path crosses equipment you don’t control, assume it can be read.',
-        'Encryption (for example a site-to-site VPN) keeps copied data unreadable.'
+        'A point-to-point link joins exactly two places, so all their data travels one path.',
+        'If that path goes through equipment you don’t own, assume someone can read it.',
+        'Encryption (like a VPN) scrambles the data, so anyone who copies it can’t read it.'
       ]
     },
     /* ---------------- ROUND 9 — MESH (SMART DEVICES) ---------------- */
     {
       id: 'r9', kind: 'round', num: 9, topo: 'MESH', topology: 'Mesh Topology', code: 'INC-2049', severity: 'HIGH', threat: 4,
-      weakness: 'KNOWN WEAKNESS: SMART DEVICES STILL USE FACTORY PASSWORDS',
+      weakness: 'Smart devices still use the passwords they came with.',
       scenario: ['A school’s smart thermostats and cameras form a wireless mesh.', 'They still use their factory default passwords.', 'An attacker has taken over two cameras and is relaying through the mesh.'],
       question: 'What is the BEST fix?',
       correct: 'B', correctStamp: 'DEVICES HARDENED', trap: 'D', concept: 'DEVICE HARDENING',
       options: {
-        A: { text: 'Add more devices to the mesh so there are extra paths.', short: 'Add more mesh devices', stamp: 'NETWORK COMPROMISED',
+        A: { text: 'Add more devices to the mesh so there are extra paths.', short: 'Add more mesh devices', stamp: 'NETWORK HACKED',
              reason: 'More devices with weak passwords means more targets, not more security.' },
         B: { text: 'Change every default password, update the firmware and put the smart devices on their own separate network.', short: 'New passwords, updates, separate network' },
-        C: { text: 'Turn off the whole mesh permanently.', short: 'Turn off the whole mesh', stamp: 'CONNECTIVITY LOST',
+        C: { text: 'Turn off the whole mesh permanently.', short: 'Turn off the whole mesh', stamp: 'NETWORK DOWN',
              reason: 'The school loses heating control and cameras. Fix the devices instead.' },
-        D: { text: 'Restart the two cameras the attacker took over.', short: 'Restart the two cameras', stamp: 'NETWORK COMPROMISED',
+        D: { text: 'Restart the two cameras the attacker took over.', short: 'Restart the two cameras', stamp: 'NETWORK HACKED',
              reason: 'The attacker logs straight back in with the same default password.' },
-        E: { text: 'Put up signs saying the cameras are monitored.', short: 'Put up warning signs', stamp: 'NETWORK COMPROMISED',
+        E: { text: 'Put up signs saying the cameras are monitored.', short: 'Put up warning signs', stamp: 'NETWORK HACKED',
              reason: 'Signs don’t stop someone who is already inside the network.' }
       },
       bullets: [
-        'In a mesh, devices relay for each other, so one weak device can carry an attacker to many others.',
-        'Default passwords are public. Change them, and keep firmware up to date.',
+        'In a mesh, devices pass data for each other, so one weak device can let an attacker reach many others.',
+        'Factory passwords can be looked up online. Change them and keep devices updated.',
         'Putting smart devices on their own network limits what an attacker can reach.'
       ]
     },
     /* ---------------- ROUND 10 — RING (FLOODING NODE) ---------------- */
     {
       id: 'r10', kind: 'round', num: 10, topo: 'RING', topology: 'Ring Topology', code: 'INC-2050', severity: 'CRITICAL', threat: 5,
-      weakness: 'KNOWN WEAKNESS: EVERY MESSAGE PASSES THROUGH EVERY NODE',
+      weakness: 'Every message passes through every computer on the loop.',
       scenario: ['A factory control network uses a ring.', 'NODE-04 has been infected and is flooding the ring with junk traffic.', 'Real messages are stuck behind the flood.'],
       question: 'What should the network team do FIRST?',
       correct: 'C', correctStamp: 'TRAFFIC RESTORED', trap: 'E', concept: 'CONTAINMENT',
       options: {
-        A: { text: 'Shut down every node on the ring.', short: 'Shut down every node', stamp: 'CONNECTIVITY LOST',
+        A: { text: 'Shut down every node on the ring.', short: 'Shut down every node', stamp: 'NETWORK DOWN',
              reason: 'That stops the flood and the whole factory with it.' },
-        B: { text: 'Add more nodes to share the traffic.', short: 'Add more nodes', stamp: 'CONNECTIVITY LOST',
+        B: { text: 'Add more nodes to share the traffic.', short: 'Add more nodes', stamp: 'NETWORK DOWN',
              reason: 'In a ring every message passes every node, so more nodes just add more stops.' },
         C: { text: 'Disconnect NODE-04 and let the ring wrap around it, then clean the infected device.', short: 'Cut out NODE-04, ring wraps around' },
-        D: { text: 'Change the passwords on the other nodes.', short: 'Change the other nodes’ passwords', stamp: 'NETWORK COMPROMISED',
+        D: { text: 'Change the passwords on the other nodes.', short: 'Change the other nodes’ passwords', stamp: 'NETWORK HACKED',
              reason: 'The flood is coming from NODE-04 and keeps going while it stays connected.' },
-        E: { text: 'Turn on logging to record the junk traffic.', short: 'Turn on traffic logging', stamp: 'CONNECTIVITY LOST', good: true,
+        E: { text: 'Turn on logging to record the junk traffic.', short: 'Turn on traffic logging', stamp: 'NETWORK DOWN', good: true,
              reason: 'Logs help the investigation later, but the ring stays jammed while you record.' }
       },
       bullets: [
-        'In a ring, traffic passes through every node, so one bad node can jam the whole loop.',
-        'Removing the node and wrapping the ring (or using a dual ring) keeps messages moving.',
-        'Contain first, investigate second: clean NODE-04 before it rejoins.'
+        'In a ring, data passes through every computer, so one bad computer can jam the whole loop.',
+        'Removing the bad computer and joining the ring around it keeps messages moving.',
+        'Stop the problem first, then clean NODE-04 before it rejoins.'
       ]
     }
   ],
@@ -1210,121 +1239,121 @@ const GAME_DATA = {
     /* ---------------- ROUND 1 — STAR ---------------- */
     {
       id: 'r1', kind: 'round', num: 1, topo: 'STAR', topology: 'Star Topology', code: 'INC-2041', severity: 'HIGH', threat: 4,
-      weakness: 'KNOWN WEAKNESS: EVERY DEVICE SHARES ONE CENTRAL SWITCH',
-      scenario: ['A school network uses a star topology.', 'An unauthorized person has gained access to PC-03.'],
+      weakness: 'Every computer connects through one central switch.',
+      scenario: ['A school network uses a star topology.', 'A stranger has broken into PC-03.'],
       question: 'What should the network administrator do FIRST?',
       correct: 'B', correctStamp: 'THREAT CONTAINED', trap: 'E', concept: 'ISOLATION',
       options: {
-        A: { text: 'Power off the central switch so the attacker can’t reach anything.', short: 'Power off the central switch', stamp: 'CONNECTIVITY LOST',
-             reason: 'The switch is a single point of failure. Turning it off takes down all 5 computers, which is what the attacker would want.' },
-        B: { text: 'Isolate PC-03 by disabling its switch port, then investigate and reset the compromised account.', short: 'Isolate PC-03, investigate, reset account' },
-        C: { text: 'Keep PC-03 connected and watch the attacker to learn more about them.', short: 'Keep PC-03 connected and watch', stamp: 'NETWORK COMPROMISED',
-             reason: 'Every device shares the central switch, so a connected attacker can reach every other device through it.' },
-        D: { text: 'Wipe and reinstall every computer on the network right away.', short: 'Wipe and reinstall every computer', stamp: 'CONNECTIVITY LOST',
-             reason: 'Wipes evidence and shuts down the whole school, but the access that caused the breach was never removed.' },
-        E: { text: 'Add a second backup switch so the network has redundancy.', short: 'Add a second backup switch', stamp: 'NETWORK COMPROMISED', good: true,
-             reason: 'Redundancy fixes availability, not unauthorized access. Good idea, wrong problem.' }
+        A: { text: 'Power off the central switch so the attacker can’t reach anything.', short: 'Power off the central switch', stamp: 'NETWORK DOWN',
+             reason: 'The switch is what everything depends on. Turning it off knocks all 5 computers offline, which is exactly what the attacker wants.' },
+        B: { text: 'Cut PC-03 off by turning off its switch port, then find out what happened and reset the hacked account.', short: 'Isolate PC-03, investigate, reset account' },
+        C: { text: 'Keep PC-03 connected and watch the attacker to learn more about them.', short: 'Keep PC-03 connected and watch', stamp: 'NETWORK HACKED',
+             reason: 'Every computer is joined through the same switch, so an attacker left connected can reach all of them.' },
+        D: { text: 'Wipe and reinstall every computer on the network right away.', short: 'Wipe and reinstall every computer', stamp: 'NETWORK DOWN',
+             reason: 'This erases the clues and shuts down the whole school, and the attacker’s way in is still open.' },
+        E: { text: 'Add a second backup switch so the network has redundancy.', short: 'Add a second backup switch', stamp: 'NETWORK HACKED', good: true,
+             reason: 'A backup switch keeps the network running if a switch breaks. It doesn’t kick out the intruder. Good idea, wrong problem.' }
       },
       bullets: [
-        'In a star, every device connects through one central switch, so isolating one port contains one device without affecting the rest.',
-        'Access controls, endpoint protection, segmentation and monitoring limit unauthorized access.',
-        'The central switch is still a single point of failure, so it needs redundancy too. That comes after you contain the breach.'
+        'In a star, every computer plugs into one switch. Turning off one port cuts off one computer and leaves the rest working.',
+        'Passwords, antivirus, separate zones and watching the network all help keep strangers out.',
+        'The central switch is still one part that can take everything down, so add a backup switch later. Stop the intruder first.'
       ]
     },
     /* ---------------- ROUND 2 — BUS ---------------- */
     {
       id: 'r2', kind: 'round', num: 2, topo: 'BUS', topology: 'Bus Topology', code: 'INC-2042', severity: 'CRITICAL', threat: 5,
-      weakness: 'KNOWN WEAKNESS: ONE SHARED BACKBONE CABLE · SHARED TRAFFIC',
+      weakness: 'Everyone shares one cable, and everyone can see the data on it.',
       scenario: ['A company uses a bus topology.', 'Its shared backbone cable has been damaged.', 'Staff also suspect one computer has been reading other people’s traffic.'],
-      question: 'Which plan BEST fixes both the outage risk AND the eavesdropping risk?',
+      question: 'Which plan BEST fixes both the outage risk AND the snooping risk?',
       correct: 'C', correctStamp: 'NETWORK RESILIENT', trap: 'B', concept: 'SINGLE POINT OF FAILURE',
       options: {
-        A: { text: 'Add terminators at both ends of the backbone.', short: 'Add terminators at both ends', stamp: 'CONNECTIVITY LOST',
-             reason: 'Terminators stop signal reflection. Every bus needs them, but they don’t remove the single shared cable.' },
-        B: { text: 'Replace the cable with a stronger coaxial cable in the same layout.', short: 'Stronger coax, same layout', stamp: 'CONNECTIVITY LOST',
-             reason: 'The same design keeps the same single point of failure and the same shared medium.' },
-        C: { text: 'Move to switched Ethernet (star layout), physically protect the cabling, and encrypt sensitive traffic.', short: 'Switched star, protected cabling, encryption' },
-        D: { text: 'Install antivirus software on every computer.', short: 'Antivirus on every computer', stamp: 'CONNECTIVITY LOST',
-             reason: 'Antivirus protects endpoints, but it can’t repair a cable or hide traffic on a shared line.' },
-        E: { text: 'Connect more computers to the backbone to spread out the traffic.', short: 'Connect more computers', stamp: 'CONNECTIVITY LOST',
-             reason: 'More devices on one shared cable means more collisions and more exposure.' }
+        A: { text: 'Add terminators at both ends of the backbone.', short: 'Add terminators at both ends', stamp: 'NETWORK DOWN',
+             reason: 'Terminators are the caps on each end of the cable. Every bus needs them, but there is still only one cable to break.' },
+        B: { text: 'Replace the cable with a stronger coaxial cable in the same layout.', short: 'Stronger coax, same layout', stamp: 'NETWORK DOWN',
+             reason: 'Same layout, same problem: one cable that everyone shares.' },
+        C: { text: 'Switch to a star layout with a switch, protect the cables, and encrypt (scramble) private data.', short: 'Star layout, protected cables, encryption' },
+        D: { text: 'Install antivirus software on every computer.', short: 'Antivirus on every computer', stamp: 'NETWORK DOWN',
+             reason: 'Antivirus protects each computer. It can’t fix a cable or hide data travelling on a shared line.' },
+        E: { text: 'Connect more computers to the backbone to spread out the traffic.', short: 'Connect more computers', stamp: 'NETWORK DOWN',
+             reason: 'More computers on one cable means more traffic crashing into each other and more people who can see the data.' }
       },
       bullets: [
-        'A bus relies on one shared backbone, so damage anywhere can disrupt the whole network.',
-        'Every device can see shared traffic, so encryption protects sensitive data.',
-        'Switched Ethernet gives each device its own link to a switch. That moves away from a traditional bus, but it improves reliability and performance.'
+        'A bus uses one main cable. Damage anywhere on it can stop the whole network.',
+        'Every computer can see the data on that cable, so encryption scrambles private data so others can’t read it.',
+        'With a switch, each computer gets its own cable. One broken cable only affects one computer.'
       ]
     },
     /* ---------------- ROUND 3 — RING ---------------- */
     {
       id: 'r3', kind: 'round', num: 3, topo: 'RING', topology: 'Ring Topology', code: 'INC-2043', severity: 'HIGH', threat: 4,
-      weakness: 'KNOWN WEAKNESS: ONE BROKEN LINK CAN STOP THE WHOLE LOOP',
+      weakness: 'One broken link can stop the whole loop.',
       scenario: ['In a ring network, the connection between NODE-02 and NODE-03 has failed.', 'Data can no longer complete the loop.'],
       question: 'What would keep data flowing when one link in the ring fails?',
       correct: 'C', correctStamp: 'COMMUNICATION RESTORED', trap: 'A', concept: 'REDUNDANCY / FAILOVER',
       options: {
-        A: { text: 'Add network monitoring so administrators get an alert about the failure.', short: 'Add network monitoring', stamp: 'CONNECTIVITY LOST', good: true,
-             reason: 'Monitoring helps you find the fault faster, but it doesn’t carry the data. You need a backup path for that.' },
-        B: { text: 'Require device authentication before any node can join the ring.', short: 'Require device authentication', stamp: 'CONNECTIVITY LOST',
-             reason: 'Authentication stops unauthorized devices. It doesn’t fix a broken link.' },
-        C: { text: 'Use a dual-ring design so traffic can fail over to a second path.', short: 'Dual ring with failover' },
-        D: { text: 'Remove NODE-02 and NODE-03 from the ring.', short: 'Remove NODE-02 and NODE-03', stamp: 'CONNECTIVITY LOST',
-             reason: 'Removing devices makes the break bigger and disconnects users.' },
-        E: { text: 'Restart every device on the ring at the same time.', short: 'Restart every device', stamp: 'CONNECTIVITY LOST',
-             reason: 'Restarting doesn’t repair a physical or logical link failure.' }
+        A: { text: 'Add network monitoring so administrators get an alert about the failure.', short: 'Add network monitoring', stamp: 'NETWORK DOWN', good: true,
+             reason: 'Alerts help you find the problem faster, but they don’t move any data. You need a backup path for that.' },
+        B: { text: 'Require device authentication before any node can join the ring.', short: 'Require device authentication', stamp: 'NETWORK DOWN',
+             reason: 'Logins stop strangers from joining. They don’t fix a broken link.' },
+        C: { text: 'Use a dual ring, so data can switch to a second loop when one link breaks.', short: 'Dual ring with failover' },
+        D: { text: 'Remove NODE-02 and NODE-03 from the ring.', short: 'Remove NODE-02 and NODE-03', stamp: 'NETWORK DOWN',
+             reason: 'Removing the computers makes the gap bigger and cuts off more people.' },
+        E: { text: 'Restart every device on the ring at the same time.', short: 'Restart every device', stamp: 'NETWORK DOWN',
+             reason: 'Restarting doesn’t fix a broken connection.' }
       },
       bullets: [
-        'In a single ring, every device depends on its neighbors, so one broken connection can stop the loop.',
-        'A dual ring adds a second path, and ring protection protocols switch traffic to it automatically. This is called failover.',
-        'Monitoring and authentication still matter. Monitoring locates faults, and authentication blocks unauthorized devices.'
+        'In a single ring, each computer passes data to the next one, so one broken link can stop the loop.',
+        'A dual ring adds a second loop. When one link breaks, data switches to the other loop on its own.',
+        'Alerts and logins still matter. Alerts help find the break, and logins keep strangers out.'
       ]
     },
     /* ---------------- ROUND 4 — MESH ---------------- */
     {
       id: 'r4', kind: 'round', num: 4, topo: 'MESH', topology: 'Mesh Topology', code: 'INC-2044', severity: 'CRITICAL', threat: 5,
-      weakness: 'KNOWN WEAKNESS: MANY PATHS · HARD TO MONITOR AND SECURE',
-      scenario: ['One device in a mesh network has been compromised.', 'The attacker is using the network’s many connections to try to reach other devices.'],
+      weakness: 'So many paths that it’s hard to watch and protect them all.',
+      scenario: ['One device in a mesh network has been hacked.', 'The attacker is using the network’s many connections to try to reach other devices.'],
       question: 'What is the BEST security response?',
-      correct: 'D', correctStamp: 'LATERAL MOVEMENT BLOCKED', trap: 'A', concept: 'REDUNDANCY ≠ SECURITY',
+      correct: 'D', correctStamp: 'SPREAD BLOCKED', trap: 'A', concept: 'REDUNDANCY ≠ SECURITY',
       options: {
-        A: { text: 'Rely on the mesh’s redundancy, since traffic will automatically route around the infected device.', short: 'Rely on mesh redundancy', stamp: 'NETWORK COMPROMISED',
-             reason: 'Redundancy keeps the network available. It doesn’t keep it secure. Extra paths give the attacker extra routes too.' },
-        B: { text: 'Encrypt all traffic between devices.', short: 'Encrypt all traffic', stamp: 'NETWORK COMPROMISED',
-             reason: 'The compromised device is already trusted and holds the keys. Encryption protects data in transit. It doesn’t block an inside attacker.' },
-        C: { text: 'Cut every link in the mesh to stop the spread.', short: 'Cut every link', stamp: 'CONNECTIVITY LOST',
-             reason: 'This stops the attack by destroying the network, so the attacker still wins.' },
-        D: { text: 'Isolate NODE-04, enforce device authentication and access controls between nodes, and monitor traffic centrally.', short: 'Isolate, authenticate, control, monitor' },
-        E: { text: 'Add more links so the attacker has too many paths to choose from.', short: 'Add more links', stamp: 'NETWORK COMPROMISED',
-             reason: 'More connections means more to secure and more ways in.' }
+        A: { text: 'Trust the mesh’s backup paths, since data will go around the infected device on its own.', short: 'Rely on mesh redundancy', stamp: 'NETWORK HACKED',
+             reason: 'Backup paths keep the network running. They don’t keep it safe. Extra paths are extra routes for the attacker too.' },
+        B: { text: 'Encrypt all traffic between devices.', short: 'Encrypt all traffic', stamp: 'NETWORK HACKED',
+             reason: 'The infected device is already trusted, so it can read the scrambled data anyway. Encryption doesn’t stop an attacker who is already inside.' },
+        C: { text: 'Cut every link in the mesh to stop the spread.', short: 'Cut every link', stamp: 'NETWORK DOWN',
+             reason: 'This stops the attack by breaking the whole network, so the attacker still wins.' },
+        D: { text: 'Cut off NODE-04, make every device prove who it is before it can talk to others, and watch all traffic from one place.', short: 'Cut off, check every device, watch traffic' },
+        E: { text: 'Add more links so the attacker has too many paths to choose from.', short: 'Add more links', stamp: 'NETWORK HACKED',
+             reason: 'More connections means more to protect and more ways in.' }
       },
       bullets: [
-        'A mesh offers multiple paths, so it is reliable, but it isn’t automatically secure.',
-        'Many connections make it complex, expensive and harder to monitor, which increases the risk of configuration mistakes.',
-        'Isolation, device authentication, access controls, standardized configurations, regular audits and central monitoring keep each node from becoming a weak point.'
+        'A mesh has lots of paths, so it keeps working when one breaks. That doesn’t make it safe.',
+        'All those connections are hard to keep track of, so mistakes and gaps are easy to miss.',
+        'Cutting off the bad device, checking every device, and watching traffic from one place stops one device from infecting the rest.'
       ]
     },
     /* ---------------- ROUND 5 — TREE ---------------- */
     {
       id: 'r5', kind: 'round', num: 5, topo: 'TREE', topology: 'Tree Topology', code: 'INC-2045', severity: 'CRITICAL', threat: 5,
-      weakness: 'KNOWN WEAKNESS: BRANCHES DEPEND ON KEY SWITCHES AND THE BACKBONE',
-      scenario: ['An attacker has compromised SW-FINANCE.', 'This switch connects the Finance branch to the rest of the organization.'],
+      weakness: 'Each branch depends on its switch and the main backbone.',
+      scenario: ['An attacker has taken over SW-FINANCE.', 'This switch connects the Finance branch to the rest of the organization.'],
       question: 'What is the BEST way to stop this incident from affecting the rest of the organization?',
       correct: 'E', correctStamp: 'BREACH CONTAINED TO ONE BRANCH', trap: 'C', concept: 'SEGMENTATION',
       options: {
-        A: { text: 'Disconnect the core switch until the attacker is gone.', short: 'Disconnect the core switch', stamp: 'CONNECTIVITY LOST',
-             reason: 'The core is the backbone of the tree. Cutting it takes the whole organization offline.' },
-        B: { text: 'Merge all branches into one flat network so admins can see everything in one place.', short: 'Merge into one flat network', stamp: 'NETWORK COMPROMISED',
-             reason: 'A flat network removes every barrier, so one breach reaches everything.' },
-        C: { text: 'Change the passwords on the Finance computers only.', short: 'Change Finance PC passwords only', stamp: 'NETWORK COMPROMISED',
-             reason: 'The switch itself is compromised. Securing the PCs doesn’t stop the device that connects them.' },
-        D: { text: 'Add more computers under the Finance switch to dilute the attacker’s traffic.', short: 'Add more Finance computers', stamp: 'NETWORK COMPROMISED',
-             reason: 'Adding devices just gives the attacker more targets.' },
-        E: { text: 'Segment the branches with VLANs and firewall rules at the core, restrict access to network devices, and add redundant uplinks.', short: 'VLANs, firewall rules, restricted access, uplinks' }
+        A: { text: 'Disconnect the core switch until the attacker is gone.', short: 'Disconnect the core switch', stamp: 'NETWORK DOWN',
+             reason: 'The core switch holds the whole tree together. Unplugging it takes everyone offline.' },
+        B: { text: 'Merge all branches into one flat network so admins can see everything in one place.', short: 'Merge into one flat network', stamp: 'NETWORK HACKED',
+             reason: 'One big open network has no walls inside, so one break-in reaches everything.' },
+        C: { text: 'Change the passwords on the Finance computers only.', short: 'Change Finance PC passwords only', stamp: 'NETWORK HACKED',
+             reason: 'The switch itself is hacked. Fixing the computers doesn’t fix the switch that connects them.' },
+        D: { text: 'Add more computers under the Finance switch to dilute the attacker’s traffic.', short: 'Add more Finance computers', stamp: 'NETWORK HACKED',
+             reason: 'More computers just gives the attacker more targets.' },
+        E: { text: 'Split the branches into separate zones (VLANs) with firewall rules at the core, limit who can log in to switches, and add backup links.', short: 'Separate zones, firewall, limit logins, backups' }
       },
       bullets: [
-        'A tree is a hierarchy of star networks joined by a backbone. If a key switch or the backbone fails, whole sections are cut off.',
-        'Segmentation with VLANs and firewalls limits an attack to one branch.',
-        'Critical devices need restricted access, monitoring, regular maintenance and redundant connections.'
+        'A tree is made of small star networks joined by a main backbone. If a key switch fails, a whole branch is cut off.',
+        'Splitting branches into separate zones with a firewall keeps an attack stuck in one branch.',
+        'Important switches need limited logins, regular checks and backup links.'
       ]
     },
     /* ---------------- FINAL BOSS — STAGE 1 CONTAIN ---------------- */
@@ -1337,7 +1366,7 @@ const GAME_DATA = {
       options: {
         A: { text: 'Wipe and reinstall LAB-PC-02 immediately.', short: 'Wipe and reinstall now', stamp: 'NETWORK COMPROMISED',
              reason: 'Wiping destroys the evidence needed to find out how the attacker got in, so they may come back.' },
-        B: { text: 'Unplug the entire Student Lab switch.', short: 'Unplug the whole lab switch', stamp: 'CONNECTIVITY LOST',
+        B: { text: 'Unplug the entire Student Lab switch.', short: 'Unplug the whole lab switch', stamp: 'NETWORK DOWN',
              reason: 'This takes the whole lab offline when only one device was the problem.' },
         C: { text: 'Move LAB-PC-02 to a quarantine VLAN, preserve its logs for investigation, and disable the compromised account.', short: 'Quarantine VLAN, keep logs, disable account' },
         D: { text: 'Reboot LAB-PC-02 to end the attacker’s session.', short: 'Reboot LAB-PC-02', stamp: 'NETWORK COMPROMISED',
@@ -1387,7 +1416,7 @@ const GAME_DATA = {
              reason: 'An attack could go unnoticed for weeks between reviews.' },
         B: { text: 'Rely on staff to report anything that looks strange.', short: 'Rely on staff reports', stamp: 'NETWORK COMPROMISED',
              reason: 'Reports help, but people can’t see network traffic, and an attack can be invisible to them.' },
-        C: { text: 'Block all internet traffic permanently.', short: 'Block all internet traffic', stamp: 'CONNECTIVITY LOST',
+        C: { text: 'Block all internet traffic permanently.', short: 'Block all internet traffic', stamp: 'NETWORK DOWN',
              reason: 'This stops the organization from working and does nothing about threats already inside.' },
         D: { text: 'Centralized logging and an intrusion detection system with real-time alerts, then investigate, patch the weakness and remediate.', short: 'Central logging, IDS alerts, patch, remediate' },
         E: { text: 'Turn off logging to save storage space.', short: 'Turn off logging', stamp: 'NETWORK COMPROMISED',
@@ -1459,7 +1488,7 @@ class Cancelled extends Error {}
 
 // threat card per challenge
 const FOES = {
-  r1: { name: 'Intruder', sub: 'Unauthorized access on PC-03', glyph: 'intruder' },
+  r1: { name: 'Intruder', sub: 'A stranger broke into PC-03', glyph: 'intruder' },
   r2: { name: 'Wiretap', sub: 'Cut backbone and a listening device', glyph: 'tap' },
   r3: { name: 'Ring breaker', sub: 'Link NODE-02 to NODE-03 is down', glyph: 'break' },
   r4: { name: 'Crawler', sub: 'Moving device to device through the mesh', glyph: 'crawl' },
@@ -1520,7 +1549,7 @@ function moveGlyph(t) {
 }
 function outcomeKind(ch, L) {
   if (L === ch.correct) return 'win';
-  return /CONNECTIVITY/.test(ch.options[L].stamp || '') ? 'outage' : 'breach';
+  return /NETWORK DOWN/.test(ch.options[L].stamp || '') ? 'outage' : 'breach';
 }
 
 /* ---------- card markup ---------- */
@@ -1644,11 +1673,11 @@ function cardFan() {
 /* =========================================================
    APP — state, screen state machine, overlays, scoring
    ========================================================= */
-// The challenge list depends on the host's round choice (5 or 10); the final boss is always last.
+// The challenge list depends on the host's round choice (5 or 10 rounds).
 let CH = [];
 function buildCH() {
-  const base = GAME_DATA.challenges, rounds = base.filter(c => c.kind === 'round'), boss = base.filter(c => c.kind === 'boss');
-  CH = [...rounds, ...(S && S.rounds === 10 ? GAME_DATA.extraRounds : []), ...boss];
+  const base = GAME_DATA.challenges, rounds = base.filter(c => c.kind === 'round');
+  CH = [...rounds, ...(S && S.rounds === 10 ? GAME_DATA.extraRounds : [])];
   if (S && S.ci >= CH.length) S.ci = 0;
 }
 const nRounds = () => CH.filter(c => c.kind === 'round').length;
@@ -1674,7 +1703,7 @@ function load() {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY));
     if (s && Array.isArray(s.teams) && s.teams.length === 5 && SCREENS[s.screen]) { s.teams.forEach((t, i) => { if (t.avatar == null || t.avatar >= AGENTS.length) t.avatar = i;
       const OLD = ['Red Team', 'Blue Team', 'Green Team', 'Yellow Team', 'Purple Team'];
-      t.color = GAME_DATA.teams[i].color; if (t.name === OLD[i]) t.name = GAME_DATA.teams[i].name; }); const st = Object.assign(defaultState(), s); delete st.live; return st; }
+      t.color = GAME_DATA.teams[i].color; if (t.name === OLD[i]) t.name = GAME_DATA.teams[i].name; }); const st = Object.assign(defaultState(), s); delete st.live; if (st.screen === 'report') st.screen = 'final'; return st; }
   } catch (e) { /* ignore corrupt save */ }
   return null;
 }
@@ -1890,7 +1919,7 @@ const SCREENS = {
   title: {
     render(el) {
       el.innerHTML = `<div class="scr">
-        <div class="title-bg">${cardFan()}</div>
+        <div class="title-bg">${cardFan()}<div class="legend"><div><i class="lg-foe"></i><span><b>Threat cards</b>the attack on the network</span></div><div><i class="lg-move"></i><span><b>Response cards</b>your team's answer</span></div></div></div>
         <div class="title-content fade-in">
           <div class="kicker">A NETWORK DEFENCE CARD GAME · NETWORKING 12</div>
           <h1 class="title-1">CYBER<br>LOCKDOWN</h1>
@@ -1942,7 +1971,7 @@ const SCREENS = {
           <div class="panel"><div class="ptab">SITUATION <b>LIVE</b></div><div class="kv">
             <div><span>INCIDENTS OPEN</span><span class="c-red">${nRounds()}</span></div><div><span>NETWORKS AFFECTED</span><span>${[...new Set(CH.filter(c => c.kind === 'round').map(c => c.topo))].join(' · ')}</span></div>
             <div><span>RESPONSE TEAMS</span><span>5</span></div><div><span>ATTACKER STATUS</span><span class="c-red">ACTIVE</span></div>
-            <div><span>FINAL TARGET</span><span class="c-amber">HYBRID NETWORK</span></div></div></div></div></div>`;
+</div></div></div></div>`;
       Snd.play('alert');
     },
     bar: () => ({ back: { label: 'BACK', act: 'goto', arg: 'setup' }, primary: { label: 'VIEW RULES', act: 'goto', arg: 'rules' } })
@@ -1954,14 +1983,14 @@ const SCREENS = {
       setRound('MISSION BRIEFING · RULES'); setStatus('STANDBY'); setThreat(3);
       el.innerHTML = `<div class="scr fade-in"><div class="rules">
         <div class="panel"><div class="ptab">01 <b>HOW A ROUND WORKS</b></div><h3>Each round</h3><ol class="steps">
-          <li>Read the alert</li><li>Discuss as a team</li><li>Hold up your answer card (A–E)</li><li>Your answer card battles the threat</li></ol></div>
+          <li>Read the alert</li><li>Discuss as a team</li><li>Raise your hand</li><li>Your answer card battles the threat</li></ol><div class="rules-tip"><b>TIP</b>More than one answer may sound good. Pick the BEST one.</div></div>
         <div class="panel"><div class="ptab">02 <b>SCORING</b></div><h3>Points</h3><div class="score-list">
           <div><span>Starting points</span><b>${S.startPts}</b></div><div><span>Correct answer</span><b class="c-green">+2</b></div>
           <div><span>Incorrect answer</span><b class="c-red">−2</b></div><div><span>Strong explanation</span><b class="c-cyan">+1</b></div>
-          <div><span>Final attack fully contained</span><b class="c-green">+3</b></div></div></div>
+</div></div>
         <div class="panel"><div class="ptab">03 <b>KEY TERMS</b></div><h3>You’ll need</h3><div class="chips">
           ${GAME_DATA.glossary.map(([k, v]) => `<div class="gchip">${k}<small>${v}</small></div>`).join('')}</div></div>
-        </div><div class="rules-note">Answers are tricky. More than one option may sound good — choose the BEST one.</div></div>`;
+        </div></div>`;
     },
     bar: () => ({ back: { label: 'BACK', act: 'goto', arg: 'alert' }, primary: { label: 'ENTER ROUND 1', act: 'goto', arg: 'brief:0' } })
   },
@@ -1980,7 +2009,7 @@ const SCREENS = {
           <div class="inc-topo">${boss ? (ch.stage === 1 ? 'Final security breach' : 'Stage ' + ch.stage + ' · ' + ch.stageName) : ch.topology}</div>
           ${boss ? '<div class="mono muted" style="font-size:22px">HYBRID NETWORK · STAR SEGMENTS JOINED BY A BACKBONE</div>' : ''}
           <div class="inc-scn">${ch.scenario.map(p => `<p>${p}</p>`).join('')}</div>
-          <div class="inc-weak"><span class="tag amber">${ch.weakness}</span></div>
+          <div class="inc-weak"><button class="weak-btn" data-act="toggleWeak" aria-expanded="false"><span>WEAKNESS</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="weak-txt">${ch.weakness.replace(/^KNOWN WEAKNESS:\s*/, '')}</div></div>
           <div class="telem">${telemetry(ch)}</div></div></div>`;
       const d = R.duel = new Duel($('.duel-host', el), ch), tk = new Ticker($('.ticker', el)), log = (t, m) => d.alive() && tk.log(t, m);
       log('INFO', `Monitoring the ${ch.topo.toLowerCase()} network · all quiet`);
@@ -2077,12 +2106,12 @@ const SCREENS = {
       if (!S.boards[ch.id]) { S.boards[ch.id] = { from: (S.snap || scores()).slice() }; S.snap = scores(); save(); }
       const from = S.boards[ch.id].from, to = scores();
       el.innerHTML = `<div class="scr fade-in"><div class="lb-head"><div class="h2">Leaderboard</div><span class="tag cyan">AFTER ROUND ${ch.num} · ${ch.topo}</span>
-        <span class="tag">${ch.num < nRounds() ? (nRounds() - ch.num) + ' ROUND' + (nRounds() - ch.num > 1 ? 'S' : '') + ' + FINAL BOSS LEFT' : 'FINAL BOSS NEXT'}</span></div><div class="lb" id="lb"></div></div>`;
+        <span class="tag">${ch.num < nRounds() ? (nRounds() - ch.num) + ' ROUND' + (nRounds() - ch.num > 1 ? 'S' : '') + ' LEFT' : 'LAST ROUND DONE'}</span></div><div class="lb" id="lb"></div></div>`;
       animateBoard($('#lb', el), from, to);
     },
     bar() {
-      const last = CH[S.ci + 1] && CH[S.ci + 1].kind === 'boss';
-      return { back: { label: 'BACK', act: 'goto', arg: 'explain' }, primary: { label: last ? 'ENTER FINAL BOSS' : 'NEXT CHALLENGE', act: 'goto', arg: 'brief:' + (S.ci + 1) } };
+      const last = S.ci === CH.length - 1;
+      return { back: { label: 'BACK', act: 'goto', arg: 'explain' }, primary: last ? { label: 'FINAL RESULTS', act: 'goto', arg: 'final' } : { label: 'NEXT CHALLENGE', act: 'goto', arg: 'brief:' + (S.ci + 1) } };
     }
   },
 
@@ -2125,7 +2154,7 @@ const SCREENS = {
     },
     bar() {
       const n = S.finalShown;
-      return { back: { label: 'BACK', act: 'goto', arg: 'report' },
+      return { back: { label: 'BACK', act: 'goto', arg: 'leader:' + (CH.length - 1) },
         primary: n < 5 ? { label: 'REVEAL ' + ord(5 - n) + ' PLACE', act: 'revealNext' } : { label: 'CROWN THE CHAMPIONS', act: 'goto', arg: 'champions' } };
     }
   },
@@ -2176,7 +2205,7 @@ async function playOption(Lt, first) {
   res.querySelector('.st').textContent = good ? ch.correctStamp : o.stamp;
   res.querySelector('.why').innerHTML = good ? `<span class="tag green">BEST RESPONSE · ${ch.concept}</span>`
     : `${o.good ? '<span class="tag amber">GOOD PRACTICE · WRONG PROBLEM</span><br>' : ''}${o.reason}`;
-  setStatus(good ? 'SECURED' : /CONNECTIVITY/.test(o.stamp || '') ? 'OFFLINE' : 'COMPROMISED', good ? 'g' : 'r');
+  setStatus(good ? 'SECURED' : /NETWORK DOWN/.test(o.stamp || '') ? 'OFFLINE' : 'HACKED', good ? 'g' : 'r');
   if (good && !(ch.id === 'b3')) setThreat(Math.max(1, ch.threat - 3));
   if (!good) setThreat(5);
   if (first) showList();
@@ -2334,7 +2363,7 @@ function renderOverlay() {
       <div class="set-grid">
         <label>SOUND</label><div class="seg" data-seg="sound"><button data-act="setSound" data-arg="1">ON</button><button data-act="setSound" data-arg="0">OFF</button></div>
         <label>DECISION TIMER</label><div class="seg" data-seg="timerLen">${[0, 45, 60, 90].map(v => `<button data-act="setTimer" data-arg="${v}">${v ? v + 's' : 'OFF'}</button>`).join('')}</div>
-        <label>GAME LENGTH</label><div style="display:flex;align-items:center;gap:20px"><div class="seg" data-seg="rounds">${[5, 10].map(v => `<button data-act="setRounds" data-arg="${v}" ${startOk ? '' : 'disabled'}>${v} ROUNDS + BOSS</button>`).join('')}</div>
+        <label>GAME LENGTH</label><div style="display:flex;align-items:center;gap:20px"><div class="seg" data-seg="rounds">${[5, 10].map(v => `<button data-act="setRounds" data-arg="${v}" ${startOk ? '' : 'disabled'}>${v} ROUNDS</button>`).join('')}</div>
           ${startOk ? '' : '<span class="muted" style="font-size:20px">LOCKED AFTER ROUND 1 STARTS</span>'}</div>
         <label>STARTING POINTS</label><div style="display:flex;align-items:center;gap:20px"><div class="seg" data-seg="startPts">${[12, 15].map(v => `<button data-act="setPts" data-arg="${v}" ${startOk ? '' : 'disabled'}>${v}</button>`).join('')}</div>
           ${startOk ? '' : '<span class="mono muted" style="font-size:20px">LOCKED AFTER ROUND 1 STARTS</span>'}</div>
@@ -2392,6 +2421,7 @@ const ACT = {
   goto(arg) { const [scr, ci] = String(arg).split(':'); go(scr, ci != null ? +ci : null); },
   beginBriefing() { if (!S.snap) S.snap = scores(); go('alert'); },
   setPts(v) { if (!canSetStart()) return; S.startPts = +v; S.teams.forEach(t => t.score = +v); S.snap = null; save(); refreshSegs(); },
+  toggleWeak() { const w = $('.inc-weak'); if (!w) return; const on = w.classList.toggle('open'); $('.weak-btn', w).setAttribute('aria-expanded', on); Snd.play('tick'); },
   setNeg(v) { S.allowNeg = v === '1'; save(); refreshSegs(); },
   setRounds(v) { if (!canSetStart()) return; S.rounds = +v === 10 ? 10 : 5; buildCH(); save(); refreshSegs(); if (S.screen === 'alert') render(); },
   setTimer(v) { S.timerLen = +v; save(); refreshSegs(); if (S.screen === 'decide' && !R.overlay) render(); else if (S.screen === 'decide') { /* re-render after close */ R.needsRender = true; } },
