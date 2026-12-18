@@ -2552,6 +2552,8 @@ buildTop(); setSoundIcon(); fit(); initTilt(); render();
 // the stage is a fixed 1920x1080 canvas: never let focus or clicks scroll it
 stage.addEventListener('scroll', () => { stage.scrollTop = 0; stage.scrollLeft = 0; });
 
+// offline: on the website, save a copy so the link works with no internet after one visit
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 </script>
 </body>
